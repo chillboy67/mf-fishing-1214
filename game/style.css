@@ -1,0 +1,28 @@
+/* Lanternwater page frame: the lake canvas centred on a deep-water backdrop. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; height: 100%; }
+body {
+  background: radial-gradient(120% 90% at 50% 0%, #123a4d 0%, #0a2433 55%, #061722 100%);
+  font-family: "Segoe UI", "Trebuchet MS", Verdana, sans-serif;
+  color: #eaf4f2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  overflow: hidden;
+}
+#stage { position: relative; width: min(100vw, calc(100vh * 16 / 9)); }
+#lake {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#fallback { display: none; text-align: center; padding: 2rem; }
+.no-canvas #fallback { display: block; }
+.no-canvas #lake { display: none; }
